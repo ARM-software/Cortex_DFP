@@ -71,7 +71,4 @@ SDRAM __ROM_BASE __ROM_SIZE       ; load region size_region
   FIQ_STACK     (__RAM_BASE
                 +__RAM_SIZE)       EMPTY -__FIQ_STACK_SIZE  ; FIQ mode stack
   { }
-  
-  TTB            __TTB_BASE        EMPTY __TTB_SIZE         ; Level-1 Translation Table for MMU
-  { }                                        
 }

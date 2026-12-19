@@ -45,12 +45,12 @@ void Default_Handler(void) __attribute__ ((noreturn));
 /*----------------------------------------------------------------------------
   Exception / Interrupt Handler
  *----------------------------------------------------------------------------*/
-void Undef_Handler (void) __attribute__ ((weak, alias("Default_Handler")));
-void SVC_Handler   (void) __attribute__ ((weak, alias("Default_Handler")));
-void PAbt_Handler  (void) __attribute__ ((weak, alias("Default_Handler")));
-void DAbt_Handler  (void) __attribute__ ((weak, alias("Default_Handler")));
-void IRQ_Handler   (void) __attribute__ ((weak, alias("Default_Handler")));
-void FIQ_Handler   (void) __attribute__ ((weak, alias("Default_Handler")));
+void Undef_Handler (void) __attribute__ ((weak, noreturn, alias("Default_Handler")));
+void SVC_Handler   (void) __attribute__ ((weak, noreturn, alias("Default_Handler")));
+void PAbt_Handler  (void) __attribute__ ((weak, noreturn, alias("Default_Handler")));
+void DAbt_Handler  (void) __attribute__ ((weak, noreturn, alias("Default_Handler")));
+void IRQ_Handler   (void) __attribute__ ((weak, noreturn, alias("Default_Handler")));
+void FIQ_Handler   (void) __attribute__ ((weak, noreturn, alias("Default_Handler")));
 
 /*----------------------------------------------------------------------------
   Exception / Interrupt Vector Table
@@ -115,7 +115,11 @@ void Reset_Handler(void) {
   "CPS    #0x1B                                    \n"
   "LDR    SP, =Image$$UND_STACK$$ZI$$Limit         \n"
   "CPS    #0x1F                                    \n"
+#if defined ( __GNUC__ ) && !defined ( __ARMCC_VERSION )
+  "LDR    SP, =Image$$SYS_STACK$$ZI$$Limit         \n"
+#else
   "LDR    SP, =Image$$ARM_LIB_STACK$$ZI$$Limit     \n"
+#endif
 
   // Call SystemInit
   "BL     SystemInit                               \n"
@@ -124,7 +128,11 @@ void Reset_Handler(void) {
   "CPSIE  if                                       \n"
 
   // Call __main
+#if defined ( __GNUC__ ) && !defined ( __ARMCC_VERSION )
+  "BL     _start                                   \n"
+#else
   "BL     __main                                   \n"
+#endif
   );
 }
 
