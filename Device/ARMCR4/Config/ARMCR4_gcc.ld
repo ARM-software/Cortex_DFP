@@ -3,7 +3,6 @@
 MEMORY
 {
   ROM (rx)   : ORIGIN = __ROM_BASE, LENGTH = __ROM_SIZE
-  L_TTB (rw) : ORIGIN = __TTB_BASE, LENGTH = __TTB_SIZE 
   RAM (rwx)  : ORIGIN = __RAM_BASE, LENGTH = __RAM_SIZE
 }
 
@@ -79,13 +78,6 @@ SECTIONS
     } > ROM
 
     __etext = .;
-        
-    .ttb :
-    {
-        Image$$TTB$$ZI$$Base = .;
-        . += __TTB_SIZE;
-        Image$$TTB$$ZI$$Limit = .;
-    } > L_TTB
 
     .data : AT (__etext)
     {

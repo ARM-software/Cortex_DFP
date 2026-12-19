@@ -75,7 +75,11 @@ void Reset_Handler(void) {
   __ASM volatile(
 
   // Call __main
+#if defined ( __GNUC__ ) && !defined ( __ARMCC_VERSION )
+  "BL     _start                                   \n"
+#else
   "BL     __main                                   \n"
+#endif
   );
 }
 
