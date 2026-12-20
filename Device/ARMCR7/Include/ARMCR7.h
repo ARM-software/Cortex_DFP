@@ -143,14 +143,14 @@ typedef enum IRQn
 
 
 /* ----  Configuration of Core Peripherals  -------------------------------- */
-#define __CA_REV                  0x0000U   /* Core revision r0p0 */
-#define __CORTEX_A                9U        /* Cortex-A9 Core */
+#define __CR7_REV                 0x0000U   /* Core revision r0p0 */
+#define __CORTEX_R                7U        /* Cortex-R7 Core */
 #define __FPU_PRESENT             1U        /* FPU present */
 #define __GIC_PRESENT             1U        /* GIC present */
 #define __TIM_PRESENT             1U        /* TIM present */
 #define __L2C_PRESENT             0U        /* L2C present */
 
-#include "core_ca.h"                        /* Processor and core peripherals */
+#include "core_cr7.h"                       /* Processor and core peripherals */
 #include <system_ARMCR7.h>                  /* System Header */
 
 
